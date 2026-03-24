@@ -24,4 +24,5 @@ RUN mkdir -p /app/static/uploads
 EXPOSE 8000
 
 # Use Gunicorn for production, fallback to Flask dev server if DEV=true
-CMD ["/bin/sh", "-c", "if [ \"$DEV\" = \"true\" ]; then python run.py; else gunicorn -w 4 -b 0.0.0.0:8000 --timeout 120 --access-logfile - --error-logfile - 'run:app'; fi"]
+# Railway sets PORT env var dynamically, default to 8000 for local dev
+CMD ["/bin/sh", "-c", "if [ \"$DEV\" = \"true\" ]; then python run.py; else gunicorn -w 4 -b 0.0.0.0:${PORT:-8000} --timeout 120 --access-logfile - --error-logfile - 'run:app'; fi"]
